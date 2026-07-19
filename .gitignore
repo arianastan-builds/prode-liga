@@ -1,0 +1,14 @@
+# Dependencias
+/node_modules
+
+# Next.js
+/.next
+/out
+
+# Variables locales y secretos
+.env*
+!.env.example
+
+# Archivos del sistema y herramientas
+.DS_Store
+*.tsbuildinfo
