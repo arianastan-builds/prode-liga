@@ -4,15 +4,20 @@ MVP privado de Proyecto Bochini para el Torneo Clausura 2026.
 
 ## Estado
 
-El Bloque 1 incluye:
+El MVP Express incluye actualmente:
 
 - proyecto Next.js con TypeScript estricto;
 - autenticación por email y contraseña con Supabase;
 - ruta privada protegida en el servidor;
 - cierre de sesión;
-- distinción inicial entre roles `ADMIN` y `USER`.
+- distinción inicial entre roles `ADMIN` y `USER`;
+- lectura de las competencias asignadas al usuario;
+- selección automática de la primera fecha pendiente;
+- visualización de partidos y pronósticos propios;
+- alta y edición segura de pronósticos antes del inicio de cada partido.
 
-Todavía no incluye partidos, pronósticos, resultados ni ranking.
+Todavía no incluye resultados, ranking, administración ni integraciones con
+APIs deportivas.
 
 ## Versiones instaladas
 
@@ -44,9 +49,9 @@ La aplicación reconoce el rol seguro almacenado en `app_metadata.role`:
 - `USER` para los demás usuarios o cuando el metadato no exista.
 
 El rol debe asignarse mediante una operación administrativa de Supabase. La
-aplicación cliente no permite modificar `app_metadata`. En el Bloque 1 el rol
-solo se muestra. Los scripts del Bloque 2 definen las políticas RLS iniciales
-junto con las tablas; su ejecución requiere aprobación.
+aplicación cliente no permite modificar `app_metadata`. El rol actualmente solo
+se muestra. Las migraciones de Supabase definen el esquema, las políticas RLS y
+la función segura para guardar pronósticos; su ejecución requiere aprobación.
 
 ## Variables de entorno
 
@@ -82,11 +87,16 @@ npm run lint
 npm run build
 ```
 
-## Prueba manual del Bloque 1
+## Prueba manual
 
 1. Abrir `/privado` sin sesión y comprobar la redirección a `/login`.
 2. Intentar ingresar con credenciales inválidas y comprobar el mensaje de error.
 3. Ingresar con un usuario existente de Supabase.
-4. Comprobar que se ve el email y el rol en `/privado`.
-5. Cerrar sesión.
-6. Intentar volver a `/privado` y comprobar que el acceso vuelve a quedar bloqueado.
+4. Comprobar que se ven el email, el rol y la competencia asignada.
+5. Verificar que aparece la primera fecha con partidos sin finalizar o, si no
+   existe ninguna, la última fecha disponible.
+6. Guardar y editar un pronóstico antes del inicio del partido.
+7. Verificar que un partido iniciado aparece bloqueado y rechaza nuevas
+   escrituras.
+8. Cerrar sesión.
+9. Intentar volver a `/privado` y comprobar que el acceso vuelve a quedar bloqueado.
