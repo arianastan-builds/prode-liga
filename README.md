@@ -43,7 +43,10 @@ La aplicación reconoce el rol seguro almacenado en `app_metadata.role`:
 - `ADMIN` para Ari;
 - `USER` para los demás usuarios o cuando el metadato no exista.
 
-El rol debe asignarse mediante una operación administrativa de Supabase. La aplicación cliente no permite modificar `app_metadata`. En este bloque el rol solo se muestra; las políticas RLS se definirán junto con las tablas del Bloque 2.
+El rol debe asignarse mediante una operación administrativa de Supabase. La
+aplicación cliente no permite modificar `app_metadata`. En el Bloque 1 el rol
+solo se muestra. Los scripts del Bloque 2 definen las políticas RLS iniciales
+junto con las tablas; su ejecución requiere aprobación.
 
 ## Variables de entorno
 
